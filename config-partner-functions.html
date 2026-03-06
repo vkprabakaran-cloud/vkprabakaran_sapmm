@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Functions Configuration | SAP MM Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="config-detail.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Guide</a>
+        <div class="topbar-title">
+            <span class="module-tag">Configuration</span>
+            <h1>Partner Functions</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <aside class="toc-sidebar">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#partner-schema">1. Partner Functions & Schema</a></li>
+                <li><a href="#partner-determination">2. Partner Determination</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#notes">Trainer Notes</a></li>
+            </ul>
+        </aside>
+
+        <div class="content-area">
+            <div class="detail-hero" style="background: linear-gradient(135deg, #0d2b3e, #1a6a8a);">
+                <div class="hero-text">
+                    <span class="breadcrumb">SAP S/4HANA MM &rsaquo; Configurations &rsaquo; Master Data Setup &rsaquo;
+                        Partner Functions</span>
+                    <h2>Partner Functions Configuration</h2>
+                    <p>Configure Partner Functions, Partner Schemas, and Determination Procedures that control
+                        how different business partner roles are assigned to purchasing documents.</p>
+                </div>
+                <div class="hero-badge"><i class="fa-solid fa-users-gear"></i></div>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-circle-info"></i> Overview</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT THIS PARAGRAPH -->
+                    Partner Functions define the different roles a business partner can play within a purchasing
+                    document. For example, the same vendor may act as the ordering address (OA), goods supplier (GS),
+                    and invoicing party (IP). Partner schemas group these functions together and are assigned to
+                    vendor account groups and document types to control which partner roles are mandatory or optional.
+                </p>
+                <div class="info-box blue">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Key Concept:</strong>
+                        <!-- ✏️ EDIT -->
+                        Partner functions allow a single Purchase Order to involve multiple parties — one for
+                        ordering, another for goods delivery, and a third for invoicing. This is essential for
+                        businesses dealing with trading companies, freight forwarders, or group purchasing scenarios.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1. PARTNER FUNCTIONS & SCHEMA -->
+            <section id="partner-schema" class="content-section">
+                <h2 class="sec-title"><span class="step-num">1</span> Partner Functions &amp; Schema</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Materials Management &rarr; Purchasing
+                                &rarr; Partner Determination &rarr; Partner Settings in Supplier Master Record &rarr;
+                                Define Partner Schemas in Supplier Master Record</span>
+                        </div>
+                        <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                class="meta-value tcode">SPRO</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Standard Partner Function Types</h4>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Function</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th>Mandatory?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ✏️ EDIT TABLE ROWS -->
+                                <tr>
+                                    <td>Vendor</td>
+                                    <td class="tcode-cell">VN</td>
+                                    <td>The main vendor — automatically determined from the PO vendor field</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Ordering Address</td>
+                                    <td class="tcode-cell">OA</td>
+                                    <td>Address to which the Purchase Order is sent (can differ from the vendor)</td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Goods Supplier</td>
+                                    <td class="tcode-cell">GS</td>
+                                    <td>The party that physically delivers the goods</td>
+                                    <td>No</td>
+                                </tr>
+                                <tr>
+                                    <td>Invoicing Party</td>
+                                    <td class="tcode-cell">IP</td>
+                                    <td>The party from whom the invoice is received — drives accounts payable posting
+                                    </td>
+                                    <td>Yes</td>
+                                </tr>
+                                <tr>
+                                    <td>Carrier</td>
+                                    <td class="tcode-cell">CR</td>
+                                    <td>Transportation carrier responsible for delivery</td>
+                                    <td>No</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Partner Schema Configuration Steps</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>Define Partner Schema:</strong> A partner schema groups together the
+                                partner functions that are relevant for a specific scenario (e.g., Schema
+                                <code>MM</code> for standard purchasing).
+                            </li>
+                            <li><strong>Assign Functions to Schema:</strong> Add partner functions (VN, OA, GS,
+                                IP, CR) to the schema. Mark each as mandatory or optional, and specify if the
+                                function can be changed at document level.</li>
+                            <li><strong>Assign Schema to Account Group:</strong> Link the partner schema to the
+                                vendor account group so that when a BP is created with that account group, the
+                                relevant partner functions are automatically proposed.</li>
+                            <li><strong>Assign Schema to Document Type:</strong> Optionally assign the schema
+                                to PO document types to control which partner functions appear at the document
+                                header level.</li>
+                        </ol>
+                    </div>
+                    <div class="info-box orange">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <!-- ✏️ EDIT -->
+                            <strong>Common Pitfall:</strong> If the Invoicing Party (IP) is not maintained in
+                            the vendor master, the system will default to the ordering vendor during invoice
+                            verification (MIRO). This can cause discrepancies if the actual invoicing party
+                            differs from the ordering vendor.
+                        </div>
+                    </div>
+                    <div class="image-block">
+                        <img src="fig1-1-partner-schema.png" alt="Partner Schema Configuration"
+                            style="width:100%; border-radius:6px; display:block; border: 1px solid #ddd;">
+                        <p class="img-caption">Fig 1.1 — Partner Functions & Schema Setup</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. PARTNER DETERMINATION -->
+            <section id="partner-determination" class="content-section">
+                <h2 class="sec-title"><span class="step-num">2</span> Partner Determination Procedure</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Materials Management &rarr; Purchasing
+                                &rarr; Partner Determination &rarr; Partner Settings in Purchase Order</span></div>
+                        <div class="meta-item"><span class="meta-label">Process</span><span class="meta-value">Automatic
+                                partner determination at PO creation</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>How Partner Determination Works</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>Vendor Master Level:</strong> When a vendor is created, the system
+                                proposes default partner functions based on the assigned partner schema. The
+                                vendor itself is automatically set as VN, OA, and IP unless explicitly overridden.</li>
+                            <li><strong>Alternative Partners:</strong> In the vendor master's purchasing view,
+                                you can maintain alternative business partners for specific functions. For
+                                example, a different invoicing party or a separate goods supplier location.</li>
+                            <li><strong>PO Level Determination:</strong> When a Purchase Order is created via
+                                ME21N, the system copies partner functions from the vendor master into the PO
+                                header. Users can manually override these at the document level if allowed by
+                                the schema configuration.</li>
+                            <li><strong>Impact on Downstream:</strong> The Goods Supplier (GS) determines the
+                                delivery address on the PO printout. The Invoicing Party (IP) is used during
+                                MIRO to identify the correct vendor account for posting the invoice.</li>
+                        </ol>
+                    </div>
+                    <div class="info-box blue">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <div>
+                            <!-- ✏️ EDIT -->
+                            <strong>Integration Note:</strong> Partner functions from the vendor master are
+                            also used in output determination. For example, the Purchase Order output (NEU)
+                            can be routed to the Ordering Address (OA) email or fax rather than the main
+                            vendor address.
+                        </div>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Partner Determination in Vendor Master</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 2.1 — Partner Determination Procedure</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREENSHOTS -->
+            <section id="screenshots" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-camera"></i> Additional Screenshots</h2>
+                <p class="editable-text"><!-- ✏️ EDIT --> Add any additional screenshots below.</p>
+                <div class="multi-image-grid">
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRAINER NOTES -->
+            <section id="notes" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-pen-to-square"></i> Trainer Notes</h2>
+                <div class="notes-area" contenteditable="true" spellcheck="true">
+                    Click here to type your trainer notes, tips, common student mistakes, or additional context for this
+                    section...
+                </div>
+                <p class="edit-hint"><i class="fa-solid fa-circle-info"></i> The notes area above is directly editable —
+                    click and type.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="config-detail.js"></script>
+</body>
+
+</html>

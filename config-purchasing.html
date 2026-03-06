@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchasing Elements Configuration | SAP MM Guide</title>
+    <!-- Arial Narrow is a built-in system font — no external import needed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="config-detail.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Guide</a>
+        <div class="topbar-title">
+            <span class="module-tag">Configuration</span>
+            <h1>Purchasing Elements</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <aside class="toc-sidebar">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#doc-types">1. Document Types</a></li>
+                <li><a href="#item-categories">2. Item Categories</a></li>
+                <li><a href="#release-strategy">3. Release Strategy</a></li>
+                <li><a href="#pricing">4. Pricing Procedure</a></li>
+                <li><a href="#message-output">5. Message Output</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#notes">Trainer Notes</a></li>
+            </ul>
+        </aside>
+
+        <div class="content-area">
+            <div class="detail-hero" style="background: linear-gradient(135deg, #0d3b2e, #1a7a5a);">
+                <div class="hero-text">
+                    <span class="breadcrumb">SAP S/4HANA MM &rsaquo; Configurations &rsaquo; Purchasing Elements</span>
+                    <h2>Purchasing Elements Configuration</h2>
+                    <p>Configure Document Types, Item Categories, Release Strategies, Pricing Procedures, and Output
+                        Determination for the Purchasing module.</p>
+                </div>
+                <div class="hero-badge"><i class="fa-solid fa-file-invoice"></i></div>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-circle-info"></i> Overview</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT THIS PARAGRAPH -->
+                    Purchasing element configuration controls how Purchase Requisitions (PR) and Purchase Orders (PO)
+                    behave — including allowed item categories, account assignment categories, release/approval
+                    strategies, and how prices are determined via the condition technique.
+                </p>
+                <div class="info-box green">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Key Point:</strong>
+                        <!-- ✏️ EDIT -->
+                        Access all Purchasing configuration via <code>SPRO</code> &rarr; Materials Management &rarr;
+                        Purchasing.
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOCUMENT TYPES -->
+            <section id="doc-types" class="content-section">
+                <h2 class="sec-title"><span class="step-num">1</span> Document Types (PR & PO)</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path (PO)</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Purchasing &rarr; Purchase
+                                Order &rarr; Define Document Types</span></div>
+                        <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                class="meta-value tcode">OMEC</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Key Standard Document Types</h4>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Doc Type</th>
+                                    <th>Description</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ✏️ EDIT ROWS -->
+                                <tr>
+                                    <td class="tcode-cell">NB</td>
+                                    <td>Standard PO</td>
+                                    <td>Regular external procurement</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">UB</td>
+                                    <td>Stock Transfer Order</td>
+                                    <td>Intra-company plant-to-plant STO</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">FO</td>
+                                    <td>Framework Order</td>
+                                    <td>Service / Blanket PO</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">RFQ</td>
+                                    <td>Request for Quotation</td>
+                                    <td>Vendor quotation collection</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">MK</td>
+                                    <td>Scheduling Agreement</td>
+                                    <td>Periodic delivery schedules</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">WK</td>
+                                    <td>Contracts</td>
+                                    <td>Value/Quantity contracts with vendors</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Define Document Types Screen (OMEC)</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 1.1 — Define PO Document Types (OMEC)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ITEM CATEGORIES -->
+            <section id="item-categories" class="content-section">
+                <h2 class="sec-title"><span class="step-num">2</span> Item Categories</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Purchasing &rarr; Purchase
+                                Order &rarr; Define Number Ranges for Purchasing Documents</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Standard Item Categories</h4>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Category</th>
+                                    <th>Key Effect</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ✏️ EDIT ROWS -->
+                                <tr>
+                                    <td class="tcode-cell">(blank)</td>
+                                    <td>Standard</td>
+                                    <td>Normal goods/services procurement</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">K</td>
+                                    <td>Consignment</td>
+                                    <td>No PO price; vendor owns stock until consumption</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">L</td>
+                                    <td>Subcontracting</td>
+                                    <td>BOM components supplied; vendor charges service fee only</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">U</td>
+                                    <td>Stock Transfer</td>
+                                    <td>Used with STO doc type UB for plant-to-plant transfer</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">D</td>
+                                    <td>Service</td>
+                                    <td>Service entry sheet required before GR/IV</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">B</td>
+                                    <td>Limit Item</td>
+                                    <td>Framework/blanket orders with value limits</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Item Categories Screen</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 2.1 — Define Number Ranges for Purchasing Documents</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RELEASE STRATEGY -->
+            <section id="release-strategy" class="content-section">
+                <h2 class="sec-title"><span class="step-num">3</span> Release Strategy (Approval Workflow)</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Purchasing &rarr; Purchase
+                                Order &rarr; Release Procedure for Purchase Orders</span></div>
+                        <div class="meta-item"><span class="meta-label">Characteristics</span><span
+                                class="meta-value tcode">CT04</span></div>
+                        <div class="meta-item"><span class="meta-label">Class</span><span
+                                class="meta-value tcode">CL02</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Configuration Steps — Release Strategy</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>Create Characteristics (CT04)</strong> — Define release characteristics (e.g.,
+                                Total Value, Plant, Document Type). Link each to a table field (e.g., CEKKO-GNETW for PO
+                                total net value).</li>
+                            <li><strong>Create Class (CL02)</strong> — Create a Class of type <code>032</code>. Assign
+                                the characteristics to it.</li>
+                            <li><strong>Define Release Groups</strong> — Via SPRO, create release groups and link them
+                                to your Class.</li>
+                            <li><strong>Define Release Codes</strong> — Identify approver levels (e.g., R1 = Manager, R2
+                                = Director).</li>
+                            <li><strong>Define Release Indicators</strong> — Control what happens at each release point
+                                (Blocked, Changeable, Final Release).</li>
+                            <li><strong>Define Release Strategies</strong> — Link codes, indicators, and classification
+                                values into the final approval rules.</li>
+                        </ol>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Release Strategy Configuration</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 3.1 — Release Strategy Setup</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PRICING PROCEDURE -->
+            <section id="pricing" class="content-section">
+                <h2 class="sec-title"><span class="step-num">4</span> Pricing Procedure</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Purchasing &rarr; Conditions
+                                &rarr; Define Price Determination Process</span></div>
+                        <div class="meta-item"><span class="meta-label">Standard Schema</span><span
+                                class="meta-value tcode">RM0000</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Pricing Configuration Steps</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>Define Condition Types</strong> — e.g., PB00 (Gross Price), NAVS (Non-Deductible
+                                Tax), FRA1 (Freight), RA01 (Discount).</li>
+                            <li><strong>Define Access Sequences</strong> — Determine where the condition value is read
+                                from (Info Record, Contract, Manual entry).</li>
+                            <li><strong>Define Calculation Schema (Pricing Procedure)</strong> — Standard schema is
+                                <code>RM0000</code>. Arrange condition types with from/to steps for sequential
+                                calculation.
+                            </li>
+                            <li><strong>Define Schema Determination</strong> — Link the pricing procedure to a Schema
+                                Group (combination of Vendor Schema Group + Purchasing Org Schema Group).</li>
+                        </ol>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Pricing Schema RM0000</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 4.1 — Pricing Procedure (RM0000)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MESSAGE OUTPUT -->
+            <section id="message-output" class="content-section">
+                <h2 class="sec-title"><span class="step-num">5</span> Message / Output Determination</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Purchasing &rarr; Messages
+                                &rarr; Output Control</span></div>
+                        <div class="meta-item"><span class="meta-label">PO Output T-Code</span><span
+                                class="meta-value tcode">MN04</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Configuration Steps</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li>Define Message Types (e.g., <code>NEU</code> = New PO output, <code>MAHN</code> =
+                                Reminder/Urging letter).</li>
+                            <li>Define Message Schema — link condition tables and access sequences to message types.
+                            </li>
+                            <li>Configure output medium: Printout, Email, EDI/IDoc, Fax.</li>
+                            <li>Assign forms (SAP SmartForms / Adobe Forms / Sapscript) to each message type.</li>
+                            <li>Maintain condition records for automatic output determination via <code>MN04</code>.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREENSHOTS -->
+            <section id="screenshots" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-camera"></i> Additional Screenshots</h2>
+                <p class="editable-text"><!-- ✏️ EDIT --> Add any extra transaction screenshots or system outputs below.
+                </p>
+                <div class="multi-image-grid">
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRAINER NOTES -->
+            <section id="notes" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-pen-to-square"></i> Trainer Notes</h2>
+                <div class="notes-area" contenteditable="true" spellcheck="true">
+                    Click here to type your trainer notes, tips, common student mistakes, or additional context for this
+                    section...
+                </div>
+                <p class="edit-hint"><i class="fa-solid fa-circle-info"></i> The notes area above is directly editable —
+                    click and type.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="config-detail.js"></script>
+</body>
+
+</html>

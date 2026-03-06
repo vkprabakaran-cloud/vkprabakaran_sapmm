@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Data Setup Configuration | SAP MM Guide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="config-detail.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Guide</a>
+        <div class="topbar-title">
+            <span class="module-tag">Configuration</span>
+            <h1>Master Data Setup</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <aside class="toc-sidebar">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#business-partner">1. Business Partner</a></li>
+                <li><a href="#bp-grouping">↳ BP Grouping</a></li>
+                <li><a href="#bp-number-ranges">↳ Number Ranges</a></li>
+                <li><a href="#bp-role-category">↳ Roles & Categories</a></li>
+                <li><a href="#partner-functions">2. Partner Functions</a></li>
+                <li><a href="#pf-schema">↳ Partner Schema</a></li>
+                <li><a href="#pf-determination">↳ Partner Determination</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#notes">Trainer Notes</a></li>
+            </ul>
+        </aside>
+
+        <div class="content-area">
+            <div class="detail-hero" style="background: linear-gradient(135deg, #1a1046, #5a3fa0);">
+                <div class="hero-text">
+                    <span class="breadcrumb">SAP S/4HANA MM &rsaquo; Configurations &rsaquo; Master Data Setup</span>
+                    <h2>Master Data Setup Configuration</h2>
+                    <p>Configure Business Partner (BP) master data, groupings, number ranges, and Partner Functions
+                        for purchasing — the foundation for vendor management in SAP S/4HANA.</p>
+                </div>
+                <div class="hero-badge"><i class="fa-solid fa-sitemap"></i></div>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-circle-info"></i> Overview</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT THIS PARAGRAPH -->
+                    In SAP S/4HANA, the traditional Vendor Master (XK01/MK01) has been replaced by the
+                    <strong>Business Partner (BP)</strong> approach. All vendor data is now maintained centrally
+                    via transaction <code>BP</code>. Business Partner groupings, number ranges, and roles
+                    determine how each partner record is structured and which views are available.
+                    <strong>Partner Functions</strong> define the roles a business partner can play in a
+                    purchasing transaction — such as ordering address, goods supplier, or invoicing party.
+                </p>
+                <div class="info-box purple">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>S/4HANA Key Change:</strong>
+                        <!-- ✏️ EDIT -->
+                        Unlike ECC where vendor master was managed separately (XK01), S/4HANA mandates the
+                        Business Partner approach. The CVI (Customer Vendor Integration) ensures backward
+                        compatibility by synchronizing BP records with the legacy vendor tables.
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- SECTION 1: BUSINESS PARTNER                                  -->
+            <!-- ============================================================ -->
+
+            <section id="business-partner" class="content-section">
+                <h2 class="sec-title"><span class="step-num">1</span> Business Partner (BP)</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT -->
+                    The Business Partner master record is the central object for managing vendor/supplier data
+                    in S/4HANA. Configuration involves defining BP Groupings, Number Ranges, BP Roles, and
+                    linking the BP to the Vendor role via CVI synchronization.
+                </p>
+
+                <!-- 1a. BP Grouping -->
+                <div id="bp-grouping" class="content-section" style="scroll-margin-top:80px;">
+                    <h3 class="sec-title" style="font-size:1rem;"><i class="fa-solid fa-layer-group"></i> BP Grouping
+                    </h3>
+                    <div class="config-block">
+                        <div class="config-meta">
+                            <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                    class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Cross-Application Components &rarr;
+                                    SAP Business Partner
+                                    &rarr; Business Partner &rarr; Basic Settings &rarr; Number Ranges and Groupings
+                                    &rarr; Define Groupings and Assign Number Ranges</span></div>
+                            <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                    class="meta-value tcode">SPRO</span></div>
+                        </div>
+                        <div class="steps-list">
+                            <h4>Configuration Steps</h4>
+                            <ol>
+                                <!-- ✏️ EDIT THESE STEPS -->
+                                <li><strong>Define Grouping:</strong> Create a BP grouping (e.g., <code>VENDOR</code>)
+                                    that categorizes business partners by their purpose. Each grouping is linked to
+                                    a number range.</li>
+                                <li><strong>Assign Number Range:</strong> Specify whether the grouping uses internal
+                                    (system-assigned) or external (user-entered) numbering. Internal numbering is
+                                    recommended for vendor partners.</li>
+                                <li><strong>Grouping Type:</strong> Set the grouping type to <code>Organization</code>,
+                                    <code>Person</code>, or <code>Group</code> depending on the partner category.
+                                </li>
+                                <li>The BP Grouping drives which fields and tabs are available when creating a new
+                                    Business Partner record.</li>
+                            </ol>
+                        </div>
+                        <div class="info-box blue">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <!-- ✏️ EDIT -->
+                                <strong>Best Practice:</strong> Create separate groupings for domestic vendors, import
+                                vendors, and one-time vendors. This allows distinct number ranges and field controls
+                                for each category.
+                            </div>
+                        </div>
+                        <div class="image-block">
+                            <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Click to add Screenshot<br><small>BP Grouping Configuration</small></p>
+                                <input type="file" accept="image/*" style="display:none"
+                                    onchange="loadImage(event, this)">
+                            </div>
+                            <p class="img-caption">Fig 1.1 — BP Grouping and Number Range Assignment</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1b. BP Number Ranges -->
+                <div id="bp-number-ranges" class="content-section" style="scroll-margin-top:80px;">
+                    <h3 class="sec-title" style="font-size:1rem;"><i class="fa-solid fa-hashtag"></i> BP Number Ranges
+                    </h3>
+                    <div class="config-block">
+                        <div class="config-meta">
+                            <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                    class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Cross-Application Components &rarr;
+                                    SAP Business Partner
+                                    &rarr; Business Partner &rarr; Basic Settings &rarr; Number Ranges and Groupings
+                                    &rarr; Define Number Ranges</span></div>
+                            <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                    class="meta-value tcode">BUCF</span></div>
+                        </div>
+                        <div class="steps-list">
+                            <h4>Key Number Range Settings</h4>
+                            <table class="config-table">
+                                <thead>
+                                    <tr>
+                                        <th>No. Range</th>
+                                        <th>From Number</th>
+                                        <th>To Number</th>
+                                        <th>Type</th>
+                                        <th>Usage</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- ✏️ EDIT TABLE ROWS -->
+                                    <tr>
+                                        <td class="tcode-cell">01</td>
+                                        <td>0000000001</td>
+                                        <td>0000099999</td>
+                                        <td>Internal</td>
+                                        <td>Domestic Vendors</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tcode-cell">02</td>
+                                        <td>0000100000</td>
+                                        <td>0000199999</td>
+                                        <td>Internal</td>
+                                        <td>Import Vendors</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tcode-cell">03</td>
+                                        <td>0000200000</td>
+                                        <td>0000299999</td>
+                                        <td>Internal</td>
+                                        <td>One-Time Vendors</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="image-block">
+                            <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Click to add Screenshot<br><small>BP Number Range Definition (BUCF)</small></p>
+                                <input type="file" accept="image/*" style="display:none"
+                                    onchange="loadImage(event, this)">
+                            </div>
+                            <p class="img-caption">Fig 1.2 — BP Number Range Configuration</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1c. BP Role & Category -->
+                <div id="bp-role-category" class="content-section" style="scroll-margin-top:80px;">
+                    <h3 class="sec-title" style="font-size:1rem;"><i class="fa-solid fa-user-tag"></i> BP Roles &amp;
+                        Categories</h3>
+                    <div class="config-block">
+                        <div class="config-meta">
+                            <div class="meta-item"><span class="meta-label">Transaction</span><span
+                                    class="meta-value tcode">BP</span></div>
+                            <div class="meta-item"><span class="meta-label">CVI Sync Path</span><span
+                                    class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Cross-Application Components &rarr;
+                                    SAP Business Partner
+                                    &rarr; Business Partner &rarr; Customer/Vendor Integration (CVI)</span></div>
+                        </div>
+                        <div class="steps-list">
+                            <h4>Important BP Roles for MM</h4>
+                            <table class="config-table">
+                                <thead>
+                                    <tr>
+                                        <th>BP Role</th>
+                                        <th>Description</th>
+                                        <th>Purpose in MM</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- ✏️ EDIT TABLE ROWS -->
+                                    <tr>
+                                        <td class="tcode-cell">FLVN00</td>
+                                        <td>Vendor (General)</td>
+                                        <td>Creates vendor general data segment</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tcode-cell">FLVN01</td>
+                                        <td>Vendor (Company Code)</td>
+                                        <td>Creates FI-relevant vendor data (payment terms, reconciliation account)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tcode-cell">FLVN02</td>
+                                        <td>Vendor (Purchasing Organization)</td>
+                                        <td>Creates purchasing-specific data (currency, Incoterms, partner functions)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="tcode-cell">BBP010</td>
+                                        <td>Bidder</td>
+                                        <td>Used in sourcing / RFQ processes</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="info-box green">
+                            <i class="fa-solid fa-check-circle"></i>
+                            <div>
+                                <!-- ✏️ EDIT -->
+                                <strong>CVI Synchronization:</strong> When you create a BP with role FLVN00/01/02,
+                                the CVI automatically creates the corresponding vendor master record in the legacy
+                                LFA1/LFB1/LFM1 tables. This ensures backward compatibility with classic MM
+                                transactions like ME21N, MIRO, etc.
+                            </div>
+                        </div>
+                        <div class="image-block">
+                            <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Click to add Screenshot<br><small>BP Role Assignment Screen</small></p>
+                                <input type="file" accept="image/*" style="display:none"
+                                    onchange="loadImage(event, this)">
+                            </div>
+                            <p class="img-caption">Fig 1.3 — Business Partner Role Assignment</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================ -->
+            <!-- SECTION 2: PARTNER FUNCTIONS                                 -->
+            <!-- ============================================================ -->
+
+            <section id="partner-functions" class="content-section">
+                <h2 class="sec-title"><span class="step-num">2</span> Partner Functions</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT -->
+                    Partner Functions define the different roles a business partner can play within a purchasing
+                    document. For example, the same vendor may act as the ordering address (OA), goods supplier (GS),
+                    and invoicing party (IP). Partner schemas group these functions together and are assigned to
+                    vendor account groups and document types to control which partner roles are mandatory or optional.
+                </p>
+
+                <!-- 2a. Standard Partner Functions -->
+                <div id="pf-schema" class="content-section" style="scroll-margin-top:80px;">
+                    <h3 class="sec-title" style="font-size:1rem;"><i class="fa-solid fa-users-gear"></i> Partner
+                        Functions &amp; Schema</h3>
+                    <div class="config-block">
+                        <div class="config-meta">
+                            <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                    class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Materials Management &rarr;
+                                    Purchasing
+                                    &rarr; Partner Determination &rarr; Partner Settings in Vendor Master</span></div>
+                            <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                    class="meta-value tcode">SPRO</span></div>
+                        </div>
+                        <div class="steps-list">
+                            <h4>Standard Partner Function Types</h4>
+                            <table class="config-table">
+                                <thead>
+                                    <tr>
+                                        <th>Function</th>
+                                        <th>Code</th>
+                                        <th>Description</th>
+                                        <th>Mandatory?</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- ✏️ EDIT TABLE ROWS -->
+                                    <tr>
+                                        <td>Vendor</td>
+                                        <td class="tcode-cell">VN</td>
+                                        <td>The main vendor — automatically determined from the PO vendor field</td>
+                                        <td>Yes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ordering Address</td>
+                                        <td class="tcode-cell">OA</td>
+                                        <td>Address to which the Purchase Order is sent (can differ from the vendor)
+                                        </td>
+                                        <td>Yes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Goods Supplier</td>
+                                        <td class="tcode-cell">GS</td>
+                                        <td>The party that physically delivers the goods</td>
+                                        <td>No</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Invoicing Party</td>
+                                        <td class="tcode-cell">IP</td>
+                                        <td>The party from whom the invoice is received — drives accounts payable
+                                            posting</td>
+                                        <td>Yes</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Carrier</td>
+                                        <td class="tcode-cell">CR</td>
+                                        <td>Transportation carrier responsible for delivery</td>
+                                        <td>No</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="steps-list">
+                            <h4>Partner Schema Configuration</h4>
+                            <ol>
+                                <!-- ✏️ EDIT THESE STEPS -->
+                                <li><strong>Define Partner Schema:</strong> A partner schema groups together the
+                                    partner functions that are relevant for a specific scenario (e.g., Schema
+                                    <code>MM</code> for standard purchasing).
+                                </li>
+                                <li><strong>Assign Functions to Schema:</strong> Add partner functions (VN, OA, GS,
+                                    IP, CR) to the schema. Mark each as mandatory or optional, and specify if the
+                                    function can be changed at document level.</li>
+                                <li><strong>Assign Schema to Account Group:</strong> Link the partner schema to the
+                                    vendor account group so that when a BP is created with that account group, the
+                                    relevant partner functions are automatically proposed.</li>
+                                <li><strong>Assign Schema to Document Type:</strong> Optionally assign the schema
+                                    to PO document types to control which partner functions appear at the document
+                                    header level.</li>
+                            </ol>
+                        </div>
+                        <div class="info-box orange">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <div>
+                                <!-- ✏️ EDIT -->
+                                <strong>Common Pitfall:</strong> If the Invoicing Party (IP) is not maintained in
+                                the vendor master, the system will default to the ordering vendor during invoice
+                                verification (MIRO). This can cause discrepancies if the actual invoicing party
+                                differs from the ordering vendor.
+                            </div>
+                        </div>
+                        <div class="image-block">
+                            <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Click to add Screenshot<br><small>Partner Schema Configuration</small></p>
+                                <input type="file" accept="image/*" style="display:none"
+                                    onchange="loadImage(event, this)">
+                            </div>
+                            <p class="img-caption">Fig 2.1 — Partner Functions & Schema Setup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2b. Partner Determination -->
+                <div id="pf-determination" class="content-section" style="scroll-margin-top:80px;">
+                    <h3 class="sec-title" style="font-size:1rem;"><i class="fa-solid fa-wand-magic-sparkles"></i>
+                        Partner Determination Procedure</h3>
+                    <div class="config-block">
+                        <div class="config-meta">
+                            <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                    class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; Materials Management &rarr;
+                                    Purchasing
+                                    &rarr; Partner Determination &rarr; Partner Settings in Purchase Order</span></div>
+                            <div class="meta-item"><span class="meta-label">Process</span><span
+                                    class="meta-value">Automatic partner determination at PO creation</span></div>
+                        </div>
+                        <div class="steps-list">
+                            <h4>How Partner Determination Works</h4>
+                            <ol>
+                                <!-- ✏️ EDIT THESE STEPS -->
+                                <li><strong>Vendor Master Level:</strong> When a vendor is created, the system
+                                    proposes default partner functions based on the assigned partner schema. The
+                                    vendor itself is automatically set as VN, OA, and IP unless explicitly overridden.
+                                </li>
+                                <li><strong>Alternative Partners:</strong> In the vendor master's purchasing view,
+                                    you can maintain alternative business partners for specific functions. For
+                                    example, a different invoicing party or a separate goods supplier location.</li>
+                                <li><strong>PO Level Determination:</strong> When a Purchase Order is created via
+                                    ME21N, the system copies partner functions from the vendor master into the PO
+                                    header. Users can manually override these at the document level if allowed by
+                                    the schema configuration.</li>
+                                <li><strong>Impact on Downstream:</strong> The Goods Supplier (GS) determines the
+                                    delivery address on the PO printout. The Invoicing Party (IP) is used during
+                                    MIRO to identify the correct vendor account for posting the invoice.</li>
+                            </ol>
+                        </div>
+                        <div class="info-box blue">
+                            <i class="fa-solid fa-circle-info"></i>
+                            <div>
+                                <!-- ✏️ EDIT -->
+                                <strong>Integration Note:</strong> Partner functions from the vendor master are
+                                also used in output determination. For example, the Purchase Order output (NEU)
+                                can be routed to the Ordering Address (OA) email or fax rather than the main
+                                vendor address.
+                            </div>
+                        </div>
+                        <div class="image-block">
+                            <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                                <i class="fa-solid fa-image"></i>
+                                <p>Click to add Screenshot<br><small>Partner Determination in Vendor Master</small></p>
+                                <input type="file" accept="image/*" style="display:none"
+                                    onchange="loadImage(event, this)">
+                            </div>
+                            <p class="img-caption">Fig 2.2 — Partner Determination Procedure</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREENSHOTS -->
+            <section id="screenshots" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-camera"></i> Additional Screenshots</h2>
+                <p class="editable-text"><!-- ✏️ EDIT --> Add any additional configuration screenshots or system outputs
+                    below.</p>
+                <div class="multi-image-grid">
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRAINER NOTES -->
+            <section id="notes" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-pen-to-square"></i> Trainer Notes</h2>
+                <div class="notes-area" contenteditable="true" spellcheck="true">
+                    Click here to type your trainer notes, tips, common student mistakes, or additional context for this
+                    section...
+                </div>
+                <p class="edit-hint"><i class="fa-solid fa-circle-info"></i> The notes area above is directly editable —
+                    click and type.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="config-detail.js"></script>
+</body>
+
+</html>

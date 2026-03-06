@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management Configuration | SAP MM Guide</title>
+    <!-- Arial Narrow is a built-in system font — no external import needed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="config-detail.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Main Guide</a>
+        <div class="topbar-title">
+            <span class="module-tag">Configuration</span>
+            <h1>Inventory Management</h1>
+        </div>
+        <div class="topbar-actions">
+            <button class="print-btn" onclick="window.print()"><i class="fa-solid fa-print"></i> Print</button>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <aside class="toc-sidebar">
+            <h3>On This Page</h3>
+            <ul>
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#movement-types">1. Movement Types</a></li>
+                <li><a href="#account-determination">2. Account Determination</a></li>
+                <li><a href="#tolerance-groups">3. Tolerance Groups</a></li>
+                <li><a href="#physical-inventory">4. Physical Inventory</a></li>
+                <li><a href="#screenshots">Screenshots</a></li>
+                <li><a href="#notes">Trainer Notes</a></li>
+            </ul>
+        </aside>
+
+        <div class="content-area">
+            <div class="detail-hero" style="background: linear-gradient(135deg, #2a1800, #7a4500);">
+                <div class="hero-text">
+                    <span class="breadcrumb">SAP S/4HANA MM &rsaquo; Configurations &rsaquo; Inventory Management</span>
+                    <h2>Inventory Management Configuration</h2>
+                    <p>Configure Movement Types, Automatic Account Determination (OBYC), Tolerance Groups, and Physical
+                        Inventory for accurate stock control and FI integration.</p>
+                </div>
+                <div class="hero-badge"><i class="fa-solid fa-boxes-stacked"></i></div>
+            </div>
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-circle-info"></i> Overview</h2>
+                <p class="editable-text">
+                    <!-- ✏️ EDIT THIS PARAGRAPH -->
+                    Every goods movement in SAP automatically triggers a financial posting. The Movement Type drives the
+                    stock direction (increase/decrease) and the G/L account assigned. OBYC (Automatic Account
+                    Determination) is the central configuration linking movement types to financial accounts. Incorrect
+                    setup here causes posting errors or wrong stock values.
+                </p>
+                <div class="info-box orange">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <div>
+                        <strong>Key Point:</strong>
+                        <!-- ✏️ EDIT -->
+                        Access IM configuration via <code>SPRO</code> &rarr; Materials Management &rarr; Inventory
+                        Management and Physical Inventory.
+                    </div>
+                </div>
+            </section>
+
+            <!-- MOVEMENT TYPES -->
+            <section id="movement-types" class="content-section">
+                <h2 class="sec-title"><span class="step-num">1</span> Movement Types</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Inventory Management and
+                                Physical Inventory &rarr; Movement Types &rarr; Copy, Change Movement Types</span></div>
+                        <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                class="meta-value tcode">OMJJ</span></div>
+                        <div class="meta-item"><span class="meta-label">Table</span><span
+                                class="meta-value tcode">T156</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Important Standard Movement Types</h4>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Mvt Type</th>
+                                    <th>Description</th>
+                                    <th>Stock Direction</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ✏️ EDIT TABLE ROWS -->
+                                <tr>
+                                    <td class="tcode-cell">101</td>
+                                    <td>GR for Purchase Order</td>
+                                    <td>↑ Increases unrestricted stock</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">102</td>
+                                    <td>Reversal of GR (101)</td>
+                                    <td>↓ Decreases unrestricted stock</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">103</td>
+                                    <td>GR to Blocked Stock</td>
+                                    <td>↑ Quality-hold stock increase</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">105</td>
+                                    <td>Blocked to Unrestricted</td>
+                                    <td>Release from quality block</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">121</td>
+                                    <td>Subsequent Adjustment (Subcontracting)</td>
+                                    <td>Component adjustment</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">201</td>
+                                    <td>GI for Cost Center</td>
+                                    <td>↓ Reduces stock, posts cost</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">261</td>
+                                    <td>GI for Production Order</td>
+                                    <td>↓ Component consumption</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">301</td>
+                                    <td>Plant-to-Plant Transfer (1 step)</td>
+                                    <td>Stock moves between plants</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">311</td>
+                                    <td>Sloc-to-Sloc Transfer (same plant)</td>
+                                    <td>Stock moves within plant</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">411 K</td>
+                                    <td>Consignment to Own Stock</td>
+                                    <td>Vendor-owned → company stock</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">541</td>
+                                    <td>GI to Subcontractor</td>
+                                    <td>↓ Component transfer to vendor</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">543 O</td>
+                                    <td>GI Component for Subcontracting (Backflush)</td>
+                                    <td>↓ Reduces subcontracting stock</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">601</td>
+                                    <td>GI for SD Delivery</td>
+                                    <td>↓ Stock reduction — sales order</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">641</td>
+                                    <td>GI for STO via Delivery (PGI)</td>
+                                    <td>↓ → In-Transit stock</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">701 / 702</td>
+                                    <td>Physical Inventory — Deficit / Surplus</td>
+                                    <td>Stock adjustment</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Movement Type Configuration (OMJJ)</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 1.1 — Movement Type Configuration (OMJJ)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACCOUNT DETERMINATION -->
+            <section id="account-determination" class="content-section">
+                <h2 class="sec-title"><span class="step-num">2</span> Automatic Account Determination (OBYC)</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">T-Code</span><span
+                                class="meta-value tcode">OBYC</span></div>
+                        <div class="meta-item"><span class="meta-label">Menu Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Valuation and Account
+                                Assignment &rarr; Account Determination &rarr; Account Determination Without Wizard
+                                &rarr; Configure Automatic Postings</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Key Transaction/Event Keys</h4>
+                        <table class="config-table">
+                            <thead>
+                                <tr>
+                                    <th>Key</th>
+                                    <th>Description</th>
+                                    <th>Example Account Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- ✏️ EDIT ROWS -->
+                                <tr>
+                                    <td class="tcode-cell">BSX</td>
+                                    <td>Stock Account Posting (Inventory)</td>
+                                    <td>Inventory G/L (Balance Sheet)</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">WRX</td>
+                                    <td>GR/IR Clearing Account</td>
+                                    <td>Balance sheet clearing account</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">PRD</td>
+                                    <td>Price Differences</td>
+                                    <td>Price variance P&amp;L account</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">FRE</td>
+                                    <td>Freight Clearing</td>
+                                    <td>Freight accruals account</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">GBB</td>
+                                    <td>Offsetting Entry for GI (Consumption)</td>
+                                    <td>COGS / Cost Center expense account</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">KON</td>
+                                    <td>Consignment Payables</td>
+                                    <td>Vendor consignment liability (used in MRKO)</td>
+                                </tr>
+                                <tr>
+                                    <td class="tcode-cell">AUM</td>
+                                    <td>Expense / Revenue from Stock Transfer</td>
+                                    <td>Inter-company revenue/expense</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-box orange">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <div>
+                            <!-- ✏️ EDIT -->
+                            <strong>Common Mistake:</strong> Not configuring <code>KON</code> for Consignment
+                            settlements. Without it, MRKO will fail with an "Account not found" error. Always configure
+                            KON before testing the consignment process end-to-end.
+                        </div>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>OBYC Transaction Screen</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 2.1 — Automatic Account Determination (OBYC)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOLERANCE GROUPS -->
+            <section id="tolerance-groups" class="content-section">
+                <h2 class="sec-title"><span class="step-num">3</span> Tolerance Groups (GR / Invoice Verification)</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">GR Tolerance Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Inventory Management &rarr;
+                                Goods Receipt &rarr; Set Tolerance Limits</span></div>
+                        <div class="meta-item"><span class="meta-label">IV Tolerance Path</span><span
+                                class="meta-value"><!-- ✏️ EDIT --> SPRO &rarr; MM &rarr; Logistics Invoice Verification
+                                &rarr; Invoice Block &rarr; Set Tolerance Limits</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Configuration Notes</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>GR Tolerances:</strong> Define acceptable over/under delivery percentages before
+                                warning or error messages appear during goods receipt.</li>
+                            <li><strong>IV Tolerances:</strong> Control when an invoice is automatically blocked for
+                                payment. Tolerance key examples:
+                                <ul style="padding-left:20px; margin-top:6px; color:#8b909a;">
+                                    <li><code>BD</code> — Form small differences</li>
+                                    <li><code>VP</code> — Moving average price variance</li>
+                                    <li><code>PP</code> — Price variance</li>
+                                    <li><code>QT</code> — Quantity variance</li>
+                                </ul>
+                            </li>
+                            <li>Tolerance checks happen at the time of MIRO (Invoice Verification). Invoices exceeding
+                                limits trigger an automatic payment block.</li>
+                        </ol>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Tolerance Limits Configuration</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 3.1 — Tolerance Limit Configuration</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PHYSICAL INVENTORY -->
+            <section id="physical-inventory" class="content-section">
+                <h2 class="sec-title"><span class="step-num">4</span> Physical Inventory</h2>
+                <div class="config-block">
+                    <div class="config-meta">
+                        <div class="meta-item"><span class="meta-label">Create PI Document</span><span
+                                class="meta-value tcode">MI01</span></div>
+                        <div class="meta-item"><span class="meta-label">Enter Count</span><span
+                                class="meta-value tcode">MI04</span></div>
+                        <div class="meta-item"><span class="meta-label">Post Differences</span><span
+                                class="meta-value tcode">MI07</span></div>
+                        <div class="meta-item"><span class="meta-label">Print Count Sheets</span><span
+                                class="meta-value tcode">MI21</span></div>
+                    </div>
+                    <div class="steps-list">
+                        <h4>Physical Inventory Process Steps</h4>
+                        <ol>
+                            <!-- ✏️ EDIT THESE STEPS -->
+                            <li><strong>MI01</strong> — Create Physical Inventory Document. Define which materials and
+                                storage locations are to be counted.</li>
+                            <li>Optionally block selected materials from goods movements during count period.</li>
+                            <li><strong>MI21</strong> — Print count sheets and distribute to warehouse staff for
+                                physical counting.</li>
+                            <li><strong>MI04</strong> — Enter physical count results into system.</li>
+                            <li><strong>MI07</strong> — Post inventory differences. System generates a material document
+                                and a corresponding accounting document for any variances found.</li>
+                        </ol>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot<br><small>Physical Inventory Document (MI01)</small></p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption">Fig 4.1 — Physical Inventory Document (MI01)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCREENSHOTS -->
+            <section id="screenshots" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-camera"></i> Additional Screenshots</h2>
+                <p class="editable-text"><!-- ✏️ EDIT --> Add any additional configuration screenshots or system outputs
+                    below.</p>
+                <div class="multi-image-grid">
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                    <div class="image-block">
+                        <div class="img-placeholder" onclick="this.querySelector('input').click()">
+                            <i class="fa-solid fa-image"></i>
+                            <p>Click to add Screenshot</p>
+                            <input type="file" accept="image/*" style="display:none" onchange="loadImage(event, this)">
+                        </div>
+                        <p class="img-caption"><!-- ✏️ EDIT --> Fig — Caption</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRAINER NOTES -->
+            <section id="notes" class="content-section">
+                <h2 class="sec-title"><i class="fa-solid fa-pen-to-square"></i> Trainer Notes</h2>
+                <div class="notes-area" contenteditable="true" spellcheck="true">
+                    Click here to type your trainer notes, tips, common student mistakes, or additional context for this
+                    section...
+                </div>
+                <p class="edit-hint"><i class="fa-solid fa-circle-info"></i> The notes area above is directly editable —
+                    click and type.</p>
+            </section>
+        </div>
+    </main>
+
+    <script src="config-detail.js"></script>
+</body>
+
+</html>
